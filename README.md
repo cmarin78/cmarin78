@@ -1,34 +1,56 @@
-# Hi, I'm César Marín (`@cmarin78`)
+<p align="center">
+  <img src="assets/profile-banner.svg" alt="César Marín (@cmarin78)" width="100%">
+</p>
 
-Systems architect and builder focused on **compilers, deterministic runtimes, kernel-enforced security, scientific computing, and AI-era infrastructure**.
+<p align="center">
+  <a href="https://github.com/cmarin78/helios-lang"><img src="https://img.shields.io/badge/flagship-Helios_Lang_v4.13.1-0f172a?style=flat-square&logo=github" alt="Helios Lang v4.13.1"></a>
+  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1"><img src="https://img.shields.io/badge/release-Linux_x86__64-2563eb?style=flat-square" alt="Linux x86_64 Release"></a>
+  <img src="https://img.shields.io/badge/tests-9%2C195-16a34a?style=flat-square" alt="9,195 tests">
+  <img src="https://img.shields.io/badge/C_deps-0-7c3aed?style=flat-square" alt="0 C deps">
+</p>
 
 ---
 
-### Flagship Project
+### What I Build
 
-- **Helios Lang** (`v4.13.1`, public preview) — a lightweight, deterministic, compiled Swiss Army knife in pure Rust (`0` external C deps) featuring:
-  - **7-effect law compiled to Linux `seccomp-BPF`** (`Cloud, Fs, Net, Time, Sys, Io, Rand`) with `TSYNC`, `x32` blocking, and `io_uring` gating.
-  - **Zero-cost SI dimensional units** checked at compile time.
-  - **Byte-identical parity** across interpreter, JIT, and native Cranelift binaries (`652` parity cases, `9,195` tests).
-  - **Pure-Rust dynamic Vulkan compute** (including weighted multi-GPU `matmul_multi_device` across NVIDIA RTX + AMD Radeon).
-  - **Hardened stdlib primitives**: `0600 O_NOFOLLOW` exclusive files, key zeroization, native TLS 1.3 / mTLS, constant-time fast `blake3`, and deterministic `prop_*` property testing with shrinking.
+I design and build **deterministic systems, compilers, kernel-enforced sandboxes, and high-throughput data engines** — focused on turning engineering invariants into compiler and kernel guarantees rather than documentation promises.
 
-### Selected Engineering Highlights (`v4.13.1`)
+> **Principle:** *Measure first, ship verified artifacts, publish honest limits.*
 
-- **`gateway_policy_100k`:** `142.98 → 43.46 ms` (**`3.29×` faster**, `−69.6%`)
-- **Parquet 5M Text E2E:** `0.58 → 0.26–0.27 s` (**`18.5–19.2M rows/s`**) with Max RSS **`309 MB → 4.5 MB` (`−98.5%`)**
-- **Parquet 5M Handle E2E:** **`25.0M rows/s`** (`0.20–0.21 s`); `recv_only`: **`45.5M rows/s`** at `4.4 MB` RSS
-- **`list_growth_100k`:** **`0.624 ms`** (faster than Rust `0.725 ms` and Go `1.109 ms`)
-- **`blake3` short keys (32 B):** **`45.19 ns`** (`−39.6%`, constant-time, no `unsafe`)
+<p align="center">
+  <img src="assets/focus-cards.svg" alt="Engineering focus areas" width="100%">
+</p>
 
-### Focus Areas
+---
 
-- Compilers, IRs (MIR/Cranelift), and deterministic execution
-- Kernel-level sandboxing (`seccomp-BPF`, `O_NOFOLLOW`, capability-based security)
-- Columnar data engines (Parquet/Arrow), numerical simulation & DSP
-- Multi-GPU compute (Vulkan/SPIR-V) and agent-safe execution tooling
-- Hardware & homelab experimentation (dual GPU, Linux, Raspberry Pi)
+### Featured Open Release — [Helios Lang (`v4.13.1`)](https://github.com/cmarin78/helios-lang)
 
-### Repositories
+A lightweight, deterministic, statically typed systems & simulation language in pure Rust (`0` external C deps) with zero-cost SI units and a 7-effect capability law compiled directly to Linux `seccomp-BPF`.
 
-- **`cmarin78/helios-lang`** — public preview mirror of Helios Lang (`v4.13.1`)
+| Verified Workload | Result (`v4.13.1`) | Context |
+|---|---|---|
+| **`list_growth_100k`** | **`0.624 ms`** (min `0.524`) | Faster than Rust (`0.725 ms`) and Go (`1.109 ms`); `9.7%` behind C (`0.569 ms`) |
+| **`gateway_policy_100k`** | **`43.46 ms`** (`142.98 → 43.46`, **`3.29×`**) | Still `~13.9%` behind Rust (`~38.16 ms`); ahead of Go (`~45.25 ms`) |
+| **Parquet 5M Text E2E** | **`0.26–0.27 s`** · **`4.36–4.58 MB` RSS** | Down from `0.58 s` / `309 MB` (**`2.2×` faster, `−98.5%` RAM**) |
+| **Parquet 5M Handle E2E** | **`0.20–0.21 s`** (**`25.0M rows/s`**) | `recv_only`: `45.5M rows/s` at `4.4 MB` RSS |
+| **`blake3` short keys (32 B)** | **`45.19 ns`** (`−39.6%`) | Constant-time, no `unsafe`, no lookup tables |
+
+- Repo: **[github.com/cmarin78/helios-lang](https://github.com/cmarin78/helios-lang)**
+- Sealed binary (`SHA256SUMS.txt`): **[Release `v4.13.1`](https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1)**
+- Docs inside repo: `ARCHITECTURE.md` · `docs/getting-started.md` · `docs/benchmarks.md` · `docs/honest-limits.md`
+
+---
+
+### Core Stack
+
+`Rust` · `Cranelift` · `MIR / Compiler Design` · `Linux seccomp-BPF` · `Vulkan / SPIR-V` · `Parquet / Arrow` · `TLS 1.3 / mTLS` · `BLAKE3` · `Go` · `TypeScript` · `Python` · `Linux / Homelab`
+
+---
+
+### Try Helios Lang Offline
+
+```bash
+helios --agent          # 10-line machine bootstrap contract (no network)
+helios learn --summary  # the whole language in one page
+helios doc              # built-in stdlib reference & book
+```
